@@ -3,7 +3,7 @@ dnf update -y
 dnf install -y python3-pip amazon-cloudwatch-agent
 pip3 install flask pymysql boto3
 
-# Configure CloudWatch Agent
+# Agent Smith
 cat > /opt/aws/amazon-cloudwatch-agent/etc/config.json << 'CWCONFIG'
 {
   "logs": {
@@ -23,7 +23,6 @@ cat > /opt/aws/amazon-cloudwatch-agent/etc/config.json << 'CWCONFIG'
 }
 CWCONFIG
 
-# Start CloudWatch Agent
 /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
   -a fetch-config \
   -m ec2 \
@@ -171,7 +170,6 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=80)
 PYEOF
 
-# Create systemd service
 cat > /etc/systemd/system/rdsapp.service << 'SVCEOF'
 [Unit]
 Description=EC2 to RDS Notes App (Lab 1C - Bonus A)
